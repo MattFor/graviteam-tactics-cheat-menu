@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 12:49 CET 26-12-2026
 
 ### Added
 
@@ -9,3 +9,5 @@
 - Repair and heal a unit, or fill up its ammunition and fuel.
 - Each cheat works for the unit in use or for the whole side.
 - The console command `cheat`.
+
+[1.0.0]: https://github.com/MattFor/graviteam-tactics-cheat-menu/releases/tag/v1.0.0
