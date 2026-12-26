@@ -1,5 +1,5 @@
 #!/bin/sh
-# shellcheck disable=SC2016,SC2034,SC2329 # check runs its second argument with eval
+# shellcheck disable=SC2016,SC2034,SC2317,SC2329 # check runs its second argument with eval
 # Plays the saved battle without a window and checks the cheats on a tank. Needs the modkit and the mod in the game
 # folder, and the modkit's gtctl on PATH.
 # Usage: [GTCTL=PATH] [GT_UNIT=NAME] tests/battle
