@@ -1,0 +1,55 @@
+#!/bin/sh
+# shellcheck disable=SC2016,SC2034,SC2329 # check runs its second argument with eval
+# Plays the saved battle without a window and checks the cheats on a tank. Needs the modkit and the mod in the game
+# folder, and the modkit's gtctl on PATH.
+# Usage: [GTCTL=PATH] [GT_UNIT=NAME] tests/battle
+set -eu
+gt=${GTCTL:-gtctl}
+trap '"$gt" stop' EXIT
+
+check() { if eval "$2"; then echo "ok   $1"; else
+    echo "FAIL $1"
+    failed=1
+fi; }
+failed=0
+damage() { "$gt" cmd damage "$unit" | grep -o "^$1 [0-9.]*"; }
+rounds() { "$gt" cmd damage "$unit" | grep -m1 -o '[0-9]* rounds' | cut -d' ' -f1; }
+
+"$gt" stop
+"$gt" run >/dev/null
+"$gt" wait --engine 'Load time [0-9.]+ seconds' -t 300 >/dev/null
+"$gt" wait --all 'mod cheat-menu.dll: loaded' -t 60 >/dev/null
+sleep 3
+side=$("$gt" cmd read u32 @i_gamespec:gamespec+260 1)
+unit=${GT_UNIT:-}
+for name in $("$gt" cmd objects i_techn:tec_ | cut -d' ' -f1 | cut -d: -f2); do
+    [ -n "$unit" ] && break
+    [ "$("$gt" cmd read u32 "@i_techn:$name+820" 1)" = "$side" ] && unit=$name
+done
+echo "unit $unit"
+"$gt" cmd control do_pause >/dev/null # ends the deployment
+sleep 3
+"$gt" cmd control do_pause >/dev/null # starts the clock
+sleep 1
+"$gt" cmd call '[[@i_select:select]+50]' @i_select:select "@i_techn:$unit" 0 0 >/dev/null
+sleep 1
+
+full=$(rounds) # or less than the full stock, if the mission says so
+"$gt" cmd write u32 "[@i_techn:$unit+1d40]+10" 0 >/dev/null
+"$gt" cmd write u32 "[@i_techn:$unit+1d40]+1c" 1 >/dev/null
+check "refill puts the ammunition back" '[ "$(rounds)" -lt "$full" ] && "$gt" cmd cheat refill | grep -q "^ok" && [ "$(rounds)" -ge "$full" ]'
+"$gt" cmd write u32 "[@i_techn:$unit+1d40]+10" 0 >/dev/null
+"$gt" cmd cheat supply 1 >/dev/null
+sleep 2
+check "endless ammunition does it by itself" '[ "$(rounds)" -ge "$full" ]'
+"$gt" cmd cheat supply 0 >/dev/null
+"$gt" cmd call adv_physic+63e10 "@i_techn:$unit" 800000 >/dev/null # breaks the engine
+sleep 1
+check "repair mends a broken engine" '[ "$(damage engine)" = "engine 1.00" ] && "$gt" cmd cheat repair | grep -q "^ok" && [ "$(damage engine)" = "engine 0.00" ]'
+"$gt" cmd key 0x2e >/dev/null
+"$gt" cmd key 0x28 >/dev/null
+"$gt" cmd key 0x0d >/dev/null
+sleep 1
+check "the page opens with Delete and sets a cheat" '"$gt" cmd cheat | grep -q "protect 1"'
+"$gt" cmd key 0x2e >/dev/null
+exit $failed
