@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.1] - 20:21 CET 26-12-2026
 
 ### Changed
 
@@ -16,4 +16,5 @@
 - Each cheat works for the unit in use or for the whole side.
 - The console command `cheat`.
 
+[1.0.1]: https://github.com/MattFor/graviteam-tactics-cheat-menu/releases/tag/v1.0.1
 [1.0.0]: https://github.com/MattFor/graviteam-tactics-cheat-menu/releases/tag/v1.0.0
