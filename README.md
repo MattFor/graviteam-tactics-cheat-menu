@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/MattFor/graviteam-tactics-cheat-menu)](https://github.com/MattFor/graviteam-tactics-cheat-menu/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Mod for Graviteam Tactics: Tunisia 1943 and Mius-Front that gives your units endless ammunition, no damage and repairs.
+Mod for Graviteam Tactics: Tunisia 1943 and Mius-Front that adds endless ammunition, no damage and repairs.
 
 ![The page of cheats over a battle, and the status panel of a Sherman before and after a repair and a refill](docs/images/showcase.png)
 
@@ -14,8 +14,8 @@ Mod for Graviteam Tactics: Tunisia 1943 and Mius-Front that gives your units end
 - No damage: hits, blasts and fire do nothing to the vehicle and the men in it.
 - Weapons load at once.
 - Repair a vehicle, put out its fire and heal its crew, or heal a soldier.
-- Each cheat works for the unit in use or for your whole side.
-- It works with [Direct Control](https://github.com/MattFor/graviteam-tactics-direct-control): the unit you drive is the unit in use.
+- Each cheat works for the unit in use or for the whole side.
+- It works with [Direct Control](https://github.com/MattFor/graviteam-tactics-direct-control): the driven unit is the unit in use.
 
 ## Requirements
 
@@ -36,21 +36,21 @@ unzip graviteam-tactics-cheat-menu.zip
 On Windows, extract both zips into the game folder and start the game as usual.
 
 On Linux, set the Steam launch options to `WINEDLLOVERRIDES="dinput8,dbghelp=n,b" %command%` for the first start.
-The modkit then saves this setting, and you can clear the launch options.
+The modkit then saves this setting. After that, the launch options can be empty again.
 
 ## Usage
 
 In a battle, select a unit and press `Delete`. Choose a line with the arrow keys or the mouse, and press `Enter`.
 
-| Line                            | Effect                                                                       |
-|---------------------------------|------------------------------------------------------------------------------|
-| Cheats work for                 | The unit in use (the one you drive, or the selected one), or your whole side |
-| No damage                       | Hits do nothing. A destroyed vehicle stays destroyed                         |
-| Endless ammunition and fuel     | Both are always full                                                         |
-| Load at once                    | The weapons of vehicles and guns are ready as soon as they have fired        |
-| Repair and heal now             | Mends every part, puts out the fire, heals the men who are alive             |
-| Fill up ammunition and fuel now | The full stock of each type. A mission can start a unit with less            |
-| Open this page                  | The key for the page                                                         |
+| Line                            | Effect                                                                   |
+|---------------------------------|--------------------------------------------------------------------------|
+| Cheats work for                 | The unit in use (the driven one, or the selected one), or the whole side |
+| No damage                       | Hits do nothing. A destroyed vehicle stays destroyed                     |
+| Endless ammunition and fuel     | Both are always full                                                     |
+| Load at once                    | The weapons of vehicles and guns are ready as soon as they have fired    |
+| Repair and heal now             | Mends every part, puts out the fire, heals the men who are alive         |
+| Fill up ammunition and fuel now | The full stock of each type. A mission can start a unit with less        |
+| Open this page                  | The key for the page                                                     |
 
 All cheats are off when the game starts. A turret drive that was hit stays slower after a repair.
 

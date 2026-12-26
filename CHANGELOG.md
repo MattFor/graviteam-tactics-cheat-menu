@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- The error text of the console command `cheat` is neutral.
+
 ## [1.0.0] - 12:49 CET 26-12-2026
 
 ### Added

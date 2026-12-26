@@ -157,7 +157,7 @@ namespace
 		if ( fix || !lstrcmpA( name, "refill" ) )
 		{
 			int units = each( fix ? repair : refill );
-			snprintf( reply, size, units ? "ok: %d" : "error: select or take a unit of your side first", units );
+			snprintf( reply, size, units ? "ok: %d" : "error: select or take a friendly unit first", units );
 			return;
 		}
 		snprintf( reply, size, "side %g protect %g supply %g reload %g", ( double )set.side, ( double )set.protect, ( double )set.supply, ( double )set.reload );
