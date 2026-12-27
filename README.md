@@ -6,7 +6,7 @@
 
 Mod for Graviteam Tactics and Steel Armor: Blaze of War that adds endless ammunition, no damage and repairs.
 
-![The page of cheats over a battle, and the status panel of a Sherman before and after a repair and a refill](docs/images/showcase.png)
+![Four views of the cheats: a Sherman fires without a loading time, the page of the cheats over a battle, and a Churchill tank before and after a repair](docs/images/showcase.png)
 
 ## Features
 
